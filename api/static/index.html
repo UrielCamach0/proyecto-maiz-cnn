@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calidad del grano de maíz</title>
+<style>
+ body{font-family:system-ui,sans-serif;max-width:760px;margin:1.5rem auto;padding:0 1rem}
+ nav button{padding:.5rem 1rem;border:1px solid #888;background:#eee;cursor:pointer}
+ nav button.on{background:#2e7d32;color:#fff}
+ .vista{display:none;margin-top:1rem} .vista.on{display:block}
+ img{max-width:100%;max-height:260px;margin-top:.5rem}
+ table{border-collapse:collapse;width:100%} td,th{border:1px solid #ccc;padding:.35rem .5rem;text-align:left}
+ .barra{background:#ddd;height:14px} .barra>div{background:#2e7d32;height:14px}
+</style>
+</head>
+<body>
+<h1>Calidad del grano de maíz</h1>
+<nav>
+ <button id="b1" class="on" onclick="ver(1)">Diagnóstico</button>
+ <button id="b2" onclick="ver(2)">Historial</button>
+</nav>
+<section id="v1" class="vista on">
+ <input type="file" id="f" accept="image/*" onchange="vista()"><br>
+ <img id="pv" alt="">
+ <p><button onclick="clasificar()">Clasificar</button></p>
+ <div id="res"></div>
+</section>
+<section id="v2" class="vista">
+ <input id="parcela" placeholder="Filtrar por parcela">
+ <button onclick="historial()">Actualizar</button>
+ <table>
+  <thead><tr><th>Fecha</th><th>Dispositivo</th><th>Parcela</th><th>Clase</th><th>Confianza</th></tr></thead>
+  <tbody id="tb"></tbody>
+ </table>
+</section>
+<script>
+function ver(n){
+ [1,2].forEach(i=>{
+  document.getElementById('v'+i).classList.toggle('on',i==n);
+  document.getElementById('b'+i).classList.toggle('on',i==n);
+ });
+ if(n==2) historial();
+}
+function vista(){
+ const f=document.getElementById('f').files[0];
+ if(f) document.getElementById('pv').src=URL.createObjectURL(f);
+}
+async function clasificar(){
+ const f=document.getElementById('f').files[0], out=document.getElementById('res');
+ if(!f){out.textContent='Selecciona una imagen.';return}
+ const fd=new FormData(); fd.append('archivo',f); out.textContent='Clasificando…';
+ try{
+  const r=await fetch('/predecir',{method:'POST',body:fd}); const d=await r.json();
+  if(!r.ok){out.textContent=d.detail||'Error';return}
+  out.innerHTML=`<h2>${d.clase}</h2><p>Confianza: ${(d.probabilidad*100).toFixed(1)}% (umbral ${(d.umbral*100).toFixed(0)}%) · ${d.tiempo_ms} ms</p>`+
+   (d.concluyente?'':`<p>Clase más probable: ${d.clase_mas_probable}</p>`)+
+   Object.entries(d.probabilidades).map(([c,p])=>`<div>${c} ${(p*100).toFixed(1)}%<div class="barra"><div style="width:${p*100}%"></div></div></div>`).join('');
+ }catch(e){out.textContent='No se pudo conectar con la API.'}
+}
+async function historial(){
+ const p=document.getElementById('parcela').value.trim();
+ const r=await fetch('/resultados'+(p?`?parcela=${encodeURIComponent(p)}`:'')); const d=await r.json();
+ document.getElementById('tb').innerHTML=d.map(x=>`<tr><td>${x.fecha}</td><td>${x.dispositivo}</td><td>${x.parcela}</td><td>${x.clase}</td><td>${(x.confianza*100).toFixed(1)}%</td></tr>`).join('')||'<tr><td colspan=5>Sin resultados</td></tr>';
+}
+</script>
+</body>
+</html>
