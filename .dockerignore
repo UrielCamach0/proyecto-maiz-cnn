@@ -1,0 +1,12 @@
+.git
+notebook/
+tutoriales/
+mediciones/
+campo/
+src/
+modelos/*.keras
+modelos/*.pt
+modelos/*.joblib
+modelos/modelo_q.tflite
+**/__pycache__
+api/datos/
