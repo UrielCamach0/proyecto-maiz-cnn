@@ -111,4 +111,5 @@ El modelo apoya, no sustituye, el diagnóstico de un agrónomo. Su exactitud act
 
 ## Declaración de uso de IA
 
-Se utilizó el asistente Claude (Anthropic) como apoyo en la redacción del código base del cuaderno de Colab, de la API, la app web y el Dockerfile, y en el borrador del informe técnico. Los autores ejecutaron el código, obtuvieron los resultados, los revisaron y son responsables del contenido entregado.
+Uso de IA total aproximado: 20%
+Se utilizó el asistente Claude (Anthropic) como apoyo en errores del entrenamiento del código base del cuaderno de Colab debido a desconexion e importaciones, colaboracion con el Dockerfile. Gemini (Neon) analisis de errores en consola de powershell y en el borrador del informe técnico.  Los autores son la parte creativa del codigo, adicionalidad en entrenamiento, ejecutaron el código, obtuvieron los resultados, los revisaron y son responsables del contenido entregado.
