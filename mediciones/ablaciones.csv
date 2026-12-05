@@ -1,0 +1,7 @@
+experimento,params,acc_train,acc_val,f1_macro_val,min_val_loss,seg_por_epoca
+Base,93764,0.234,0.3323,0.1247,1.3906,6.5
+Sin MaxPooling,93764,0.1863,0.3301,0.1913,1.3938,31.0
+Menos filtros (16-32-64),23844,0.2257,0.3323,0.1247,1.3916,4.3
+Sin Dropout,93764,0.1031,0.3323,0.1247,1.3945,6.6
+Sin aumento de datos,93764,0.2997,0.3323,0.1247,1.4223,8.7
+Imagen 96×96,93764,0.1838,0.3323,0.1247,1.391,5.3

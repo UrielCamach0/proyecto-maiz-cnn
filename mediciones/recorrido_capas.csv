@@ -1,0 +1,11 @@
+capa,tipo,salida_a_mano,salida_summary,params_a_mano,params_summary,coincide,funcion
+normalizar,Rescaling,"(128, 128, 3)","(128, 128, 3)",0,0,True,Lleva los píxeles de 0-255 a 0-1 para estabilizar el entrenamiento.
+conv1,Conv2D,"(126, 126, 32)","(126, 126, 32)",896,896,True,"Desliza filtros 3×3 que detectan bordes, texturas y manchas; ReLU anula lo negativo."
+pool1,MaxPooling2D,"(63, 63, 32)","(63, 63, 32)",0,0,True,Conserva el valor más fuerte de cada zona 2×2: reduce tamaño y da tolerancia a pequeños desplazamientos.
+conv2,Conv2D,"(61, 61, 64)","(61, 61, 64)",18496,18496,True,"Desliza filtros 3×3 que detectan bordes, texturas y manchas; ReLU anula lo negativo."
+pool2,MaxPooling2D,"(30, 30, 64)","(30, 30, 64)",0,0,True,Conserva el valor más fuerte de cada zona 2×2: reduce tamaño y da tolerancia a pequeños desplazamientos.
+conv3,Conv2D,"(28, 28, 128)","(28, 28, 128)",73856,73856,True,"Desliza filtros 3×3 que detectan bordes, texturas y manchas; ReLU anula lo negativo."
+pool3,MaxPooling2D,"(14, 14, 128)","(14, 14, 128)",0,0,True,Conserva el valor más fuerte de cada zona 2×2: reduce tamaño y da tolerancia a pequeños desplazamientos.
+gap,GlobalAveragePooling2D,"(128,)","(128,)",0,0,True,Promedia cada mapa a un solo número: resume qué tanto aparece cada patrón.
+dropout,Dropout,"(128,)","(128,)",0,0,True,Apaga neuronas al azar al entrenar para reducir sobreajuste (no aprende pesos).
+salida,Dense,"(4,)","(4,)",516,516,True,Combina los patrones y calcula la probabilidad de cada clase con softmax.

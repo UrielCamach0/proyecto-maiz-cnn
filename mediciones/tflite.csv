@@ -1,0 +1,4 @@
+version,tamano_MB,accuracy,precision_macro,recall_macro,f1_macro,concordancia,ms_CPU
+Keras original,21.9292,0.6464,0.6311,0.6165,0.6163,1.0,269.9497
+TFLite sin cuantizar,8.907,0.6464,0.6311,0.6165,0.6163,1.0,8.5101
+TFLite cuantizado,2.5338,0.6498,0.6306,0.6135,0.6194,0.8974,20.8135

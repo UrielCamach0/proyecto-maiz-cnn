@@ -1,0 +1,4 @@
+modelo,accuracy,f1_macro,params,tamano_MB,ms_CPU,ms_GPU
+cnn_base,0.3064,0.1173,93764.0,1.1842,43.5287,17.6964
+transfer,0.6479,0.6105,2263108.0,21.9292,271.484,178.0172
+sklearn_RF,0.6281,0.5382,,164.1415,82.0981,
