@@ -1,0 +1,10 @@
+{
+  "modelo": "transfer",
+  "arquitectura": "MobileNetV2 preentrenada en ImageNet, 224x224",
+  "archivo_modelo": "modelo.tflite",
+  "clases": ["broken", "discolored", "pure", "silkcut"],
+  "tam_imagen": 224,
+  "normalizacion": "incluida en el modelo; entrada float32 en rango 0-255 (RGB)",
+  "preprocesamiento": "resize_with_pad conservando proporción",
+  "umbral": 0.97
+}
